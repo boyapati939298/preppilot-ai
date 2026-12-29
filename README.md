@@ -6,33 +6,67 @@ PrepPilot AI is an intelligent learning and interview preparation platform desig
 
 ## 🎯 Key Features
 
-- User Authentication and Role-Based Access
-- Learning Management System
-- AI Interview Question Generator
-- AI Mock Interview Simulator
-- Coding Practice Platform
-- AI Answer Evaluation
-- Personalized Learning Recommendations
-- Quiz and Assessment Management
-- AI Resume Analyzer
-- Student Progress Analytics
-- Admin Dashboard
+- User Authentication and Role-Based Access (`STUDENT`, `ADMIN` — implemented)
+- Learning Management System *(planned)*
+- AI Interview Question Generator *(planned)*
+- AI Mock Interview Simulator *(planned)*
+- Coding Practice Platform *(planned)*
+- AI Answer Evaluation *(planned)*
+- Personalized Learning Recommendations *(planned)*
+- Quiz and Assessment Management *(planned)*
+- AI Resume Analyzer *(planned)*
+- Student Progress Analytics *(planned)*
+- Admin Dashboard *(initial overview implemented)*
 
 ## 🛠️ Technology Stack
 
-**Frontend:** React.js, JavaScript, HTML5, CSS3
+- **Frontend:** React.js (Vite), JavaScript, HTML5, CSS3
+- **Backend:** Java 25, Spring Boot 4, Spring Security (stateless JWT), REST APIs
+- **Database:** MongoDB (Spring Data MongoDB)
+- **Generative AI:** Spring AI 2, OpenAI API
+- **Tools:** Git, GitHub, Postman, IntelliJ IDEA, VS Code
 
-**Backend:** Java, Spring Boot, Spring Security, REST APIs
+## 📁 Repository Layout
 
-**Database:** MongoDB
+```text
+preppilot-ai/
+├── backend/       # Spring Boot application
+├── frontend/      # React application (Vite)
+├── docs/          # Architecture & API documentation
+├── README.md
+├── .gitignore
+└── LICENSE
+```
 
-**Generative AI:** Spring AI, LLM API
+See [docs/architecture.md](docs/architecture.md) and [docs/api.md](docs/api.md) for details.
 
-**Tools:** Git, GitHub, Postman, IntelliJ IDEA, VS Code
+## 🚀 Getting Started
 
-## 🏗️ Architecture
+### Prerequisites
+- Java 25 JDK
+- Node.js 20+ and npm
+- MongoDB (local instance or MongoDB Atlas URI)
+- OpenAI API key (optional for booting; required when invoking AI features)
 
-The application follows a modular monolithic architecture with separate frontend, backend, database, and AI integration layers.
+### Backend Setup
+
+```bash
+cd backend
+cp .env.example .env   # or set env vars in your shell/IDE
+./mvnw spring-boot:run # Windows PowerShell: .\mvnw.cmd spring-boot:run
+```
+
+The API listens on `http://localhost:8080`. Health check: `GET /api/health`.
+
+### Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The app runs on `http://localhost:5173` and proxies `/api` requests to `http://localhost:8080`.
 
 ## 🎓 Project Objective
 
@@ -40,4 +74,4 @@ To provide an intelligent and personalized platform that helps students identify
 
 ## 🚧 Project Status
 
-Under Development.
+Under Development — initial project scaffold, stateless JWT authentication (`STUDENT`/`ADMIN`), Spring AI OpenAI gateway, and core React pages are in place.
